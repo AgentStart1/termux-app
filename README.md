@@ -9,6 +9,9 @@
 
 [Termux](https://termux.dev) is an Android terminal application and Linux environment.
 
+This fork adds [session profiles](#session-profiles-in-this-fork). The
+[installation sources below](#installation) distribute upstream Termux builds.
+
 Note that this repository is for the app itself (the user interface and the terminal emulation). For the packages installable inside the app, see [termux/termux-packages](https://github.com/termux/termux-packages).
 
 Quick how-to about Termux package management is available at [Package Management](https://github.com/termux/termux-packages/wiki/Package-Management). It also has info on how to fix **`repository is under maintenance or down`** errors when running `apt` or `pkg` commands.
@@ -47,6 +50,22 @@ The core [Termux](https://github.com/termux/termux-app) app comes with the follo
 ##
 
 
+
+## Session profiles in this fork
+
+Open the session drawer and tap **Profiles**, then **+** to create a preset.
+
+1. Enter a name and choose a base connection. **Local Shell** uses the Termux
+   shell. For **SSH Connection**, install OpenSSH in Termux and configure an
+   explicit `Host` alias in `~/.ssh/config`. For **Proot Shell**, install a
+   distribution with `proot-distro` first.
+2. Optionally set a target directory, add environment variables as `NAME=value`
+   on separate lines, or enter a startup command. Existing environment variables
+   take precedence. A startup command ends the session when it exits. These
+   options require `/bin/sh` on SSH and Proot targets.
+3. Tap **Save Profile**, then tap the saved profile in **Profiles** to launch
+   a session. If you set up an SSH alias or install a Proot distribution while
+   the editor is open, tap **Refresh connections** to update the list.
 
 ## Installation
 
