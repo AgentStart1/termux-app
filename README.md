@@ -279,9 +279,8 @@ belong to the application and finish even if the initiating screen is closed.
 Run the deterministic host tests with
 `./gradlew :app:testDebugUnitTest --tests com.termux.app.profiles.ProfileHostTest`.
 
-For opt-in physical-device checks using a real SSH Docker server in QEMU Alpine
-and an Ubuntu Proot guest, see [Profile device tests](scripts/profile-device/README.md).
-The PowerShell runner holds the shared device lock and preserves existing app data.
+For opt-in checks using a dedicated Android device, an OpenSSH fixture, and an
+Ubuntu Proot guest, see [Profile device tests](scripts/profile-device/README.md).
 
 The [termux-shared](termux-shared) library was added in [`v0.109`](https://github.com/termux/termux-app/releases/tag/v0.109). It defines shared constants and utils of the Termux app and its plugins. It was created to allow for the removal of all hardcoded paths in the Termux app. Some of the termux plugins are using this as well and rest will in future. If you are contributing code that is using a constant or a util that may be shared, then define it in `termux-shared` library if it currently doesn't exist and reference it from there. Update the relevant changelogs as well. Pull requests using hardcoded values **will/should not** be accepted. Termux app and plugin specific classes must be added under `com.termux.shared.termux` package and general classes outside it. The [`termux-shared` `LICENSE`](termux-shared/LICENSE.md) must also be checked and updated if necessary when contributing code. The licenses of any external library or code must be honoured.
 
